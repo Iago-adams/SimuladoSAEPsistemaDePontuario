@@ -1,0 +1,30 @@
+<!-- app/templates/index.html -->
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Lista de Pacientes</h2>
+        <a href="{{ url_for('cadastrar_paciente') }}" class="btn btn-success">
+            <i class="bi bi-person-plus-fill"></i> Novo Paciente
+        </a>
+    </div>
+
+    {% if pacientes %}
+    <div class="list-group shadow-sm">
+        {% for paciente in pacientes %}
+            <a href="{{ url_for('ver_paciente', paciente_id=paciente.id) }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                <div>
+                    <strong>{{ paciente.nome }}</strong>
+                    <br>
+                    <small class="text-muted">CPF: {{ paciente.cpf }}</small>
+                </div>
+                <i class="bi bi-chevron-right"></i>
+            </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info" role="alert">
+      Ainda não há pacientes cadastrados.
+    </div>
+    {% endif %}
+{% endblock %}

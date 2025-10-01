@@ -1,0 +1,51 @@
+<!-- app/templates/ver_paciente.html -->
+<!-- Atualizado para linkar para a página de detalhes de cada prontuário -->
+{% extends "base.html" %}
+
+{% block content %}
+    <h2 class="mb-3">Prontuários de: <strong>{{ paciente.nome }}</strong></h2>
+    <p class="text-muted">CPF: {{ paciente.cpf }}</p>
+
+    <hr>
+
+    <!-- Formulário para adicionar novo prontuário -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h4 class="card-title">Adicionar Novo Registro de Atendimento</h4>
+            <form method="POST" action="">
+                {{ form.hidden_tag() }}
+                <div class="mb-3">
+                    {{ form.descricao.label(class="form-label") }}
+                    {{ form.descricao(class="form-control", rows="4") }}
+                </div>
+                <div class="d-grid">
+                    {{ form.submit(class="btn btn-success") }}
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Histórico de prontuários -->
+    <h4>Histórico de Atendimentos</h4>
+    {% if prontuarios %}
+        {% for prontuario in prontuarios %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <p class="card-text">{{ prontuario.descricao|truncate(200) }}</p>
+                <a href="{{ url_for('ver_prontuario', prontuario_id=prontuario.id) }}" class="btn btn-sm btn-outline-primary">
+                    <i class="bi bi-file-earmark-medical"></i> Ver Detalhes e Prescrição
+                </a>
+            </div>
+            <div class="card-footer text-muted">
+                Registrado por: <strong>{{ prontuario.medico.nome }}</strong> em {{ prontuario.data_criacao.strftime('%d/%m/%Y às %H:%M') }}
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+    <div class="alert alert-info">
+        Este paciente ainda não possui prontuários registrados.
+    </div>
+    {% endif %}
+
+{% endblock %}
+
